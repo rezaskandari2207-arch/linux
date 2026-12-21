@@ -1,0 +1,33 @@
+# Executable files
+*.exe
+*.out
+
+# Object files
+*.o
+*.obj
+
+# Dependency files
+*.d
+
+# Build directories
+/build*/
+/bin/
+/cmake-build-*/
+
+# Compiled programs
+/BigDash
+/bigdash
+/linux-sim
+/sim-tests
+
+# IDE settings
+/.vscode/
+/.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
