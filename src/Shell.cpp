@@ -1,4 +1,5 @@
 #include "Shell.hpp"
+#include "BigDashTree.hpp"
 #include "Wildcard.hpp"
 #include "Nano.hpp"
 #include "Mv.hpp"
@@ -40,6 +41,7 @@ public:
 }
 
 Shell::Shell() {
+    commands_["BigDashTree"] = std::make_unique<BigDashTree>();
     commands_["nano"] = std::make_unique<Nano>();
     commands_["mv"] = std::make_unique<Mv>();
     commands_["file"] = std::make_unique<FileCommand>();
