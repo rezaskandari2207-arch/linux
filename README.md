@@ -1,39 +1,56 @@
-# BigDash
+# شبیه‌ساز لینوکس
 
-Linux Shell Simulator implemented in C++17.
+این پروژه یک محیط خط فرمان را روی فایل‌سیستمی در حافظه شبیه‌سازی می‌کند.دستورها روی فایل‌های واقعی رایانه اجرا نمی‌شوند. پس هر بار که برنامه  را اجرا می‌کنید، ساختار اولیه از نو ساخته می‌شود و تغییرات و تاریخچه باقی نمی‌مانند در نتیجه نشت حافه را نخواهیم داشت.
 
-## Project Information
+### لینوکس
 
-- Course: Advanced Programming
-- Phase: 1
-- Language: C++17
-- Developer: Reza Eskandari
+make
+make run
+make test
 
-## Description
+پس از اجرای `run`، با دستور `exit` از شبیه‌ساز خارج شوید و سپس دستور تست را در ترمینال سیستم اجرا کنید. برای حذف فایل‌های اجرایی ساخته‌شده از `mingw32-make clean` یا `make clean` استفاده کنید.
 
-BigDash is a Linux shell simulator.
+## راهنمای دستورها
 
-The project aims to simulate basic Linux shell
-commands using object-oriented programming.
+`pwd` | چاپ مسیر پوشهٔ جاری 
+`cd PATH` | تغییر پوشهٔ جاری 
+`ls` | فهرست کردن محتویات پوشه 
+`file PATH` | تشخیص نوع ورودی 
+`nano PATH` | افزودن متن به فایل یا ایجاد فایل جدید؛ برای ذخیره `:wq` و برای خروج بدون ذخیره `:q` را در خطی جداگانه بنویسید. 
+`mv SOURCE DEST` | جابه‌جایی یا تغییر نام 
+`exit` | بستن 
+نمونهٔ زیر را درون شبیه‌ساز اجرا کنید. بعد از `nano`، دو خط بعدی ورودی ویرایشگر هستند. در پایان، `ls` باید نام جدید فایل را نشان دهد.
 
-## Project Structure
 
-- include/ : Header files
-- src/ : Source files
-- tests/ : Automated tests
-- docs/ : Documentation and UML diagrams
+## قابلیت‌های خلاقانه
 
-## Planned Features
+### ۱. `BigDashTree` — نمایش درختی پوشه‌ها
 
-- Virtual file system
-- Absolute and relative paths
-- Interactive shell
-- Linux command simulation
-- Wildcard expansion
-- Custom BigDash commands
-- Exception handling
-- Automated testing
+ساختار زیرپوشه‌ها را به‌صورت بازگشتی با تورفتگی و خطوط اتصال نمایش می‌دهد و در پایان تعداد موارد را گزارش می‌کند. اگر مسیر ندهید، از پوشهٔ جاری شروع می‌کند.
 
-## Project Status
+BigDashTree
+BigDashTree -a 
+BigDashTree -d 
 
-Under development.
+گزینهٔ `-a` ورودی‌های مخفی را نیز نشان می‌دهد و `-d` نمایش را به پوشه‌ها محدود می‌کند.
+
+**دلیل انتخاب:** بعد از جابه‌جایی یک پوشه با `mv`، با یک دستور می‌توان محل جدید پوشه و زیرشاخه‌های آن را بررسی کرد؛ نیازی نیست در هر سطح جداگانه `cd` و `ls` اجرا شود.
+
+### ۲. `BigDashHistory` — مرور و جست‌وجوی تاریخچه
+
+خطوط واردشده در نشست جاری را پیش از گسترش الگوهایی مانند `*.txt` ثبت می‌کند. بنابراین تاریخچه خود الگو را نشان می‌دهد، نه فهرست فایل‌های منطبق. دستور نمایش تاریخچه نیز در تاریخچه ثبت می‌شود.
+
+BigDashHistory
+BigDashHistory 5
+BigDashHistory -r
+BigDashHistory -s report
+BigDashHistory -c
+
+
+به‌ترتیب: نمایش تاریخچهٔ شماره‌دار، پنج دستور آخر، نمایش از جدید به قدیم، جست‌وجوی متن `report` و پاک‌کردن تاریخچه.
+
+**دلیل انتخاب:** هنگام عیب‌یابی می‌توان ترتیب دستورها و الگوی اصلی واردشده را بررسی کرد؛ برای مثال، پیش از تغییر نام یک فایل چه نامی برای آن استفاده شده بود.
+
+## تقسیم کار
+
+ پروژه به دلیل عدم پیدا کردن هم گروهی مناسب تمام به صورت انفرادی انجام شده.زیرا افراد کلاس را یا آشنا نبودند و یا آشنا بودند و برای خود گروه لز قبل ساخته بودند.
