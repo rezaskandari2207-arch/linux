@@ -3,5 +3,5 @@
 
 int main() {
     sim::Shell shell;
-    shell.run(std::cin, std::cout);
+    shell.run(std::cin, std::cout, std::cerr);
 }

@@ -10,6 +10,7 @@ class Shell {
     std::string prompt() const;
 public:
     Shell();
-    void run(std::istream& in, std::ostream& out);
+    void run(std::istream& in, std::ostream& out, std::ostream& err);
+    void run(std::istream& in, std::ostream& out) { run(in, out, out); }
 };
 }

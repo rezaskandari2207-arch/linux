@@ -57,7 +57,7 @@ std::string Shell::prompt() const {
     return "ali@linux-sim:" + path + "$ ";
 }
 
-void Shell::run(std::istream& in, std::ostream& out) {
+void Shell::run(std::istream& in, std::ostream& out, std::ostream& err) {
     Context ctx(fs_, in, out);
     std::string line;
     while (ctx.running()) {
@@ -79,7 +79,7 @@ void Shell::run(std::istream& in, std::ostream& out) {
             }
             it->second->execute(ctx, expandWildcards(fs_, args));
         } catch (const std::exception& e) {
-            out << prefix << ": " << e.what() << '\n';
+            err << prefix << ": " << e.what() << '\n';
         }
     }
 }
