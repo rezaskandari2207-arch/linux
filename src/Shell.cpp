@@ -1,4 +1,5 @@
 #include "Shell.hpp"
+#include "Mv.hpp"
 #include "Ls.hpp"
 #include "FileCommand.hpp"
 #include "Error.hpp"
@@ -34,6 +35,7 @@ public:
 }
 
 Shell::Shell() {
+    commands_["mv"] = std::make_unique<Mv>();
     commands_["file"] = std::make_unique<FileCommand>();
     commands_["ls"] = std::make_unique<Ls>();
     commands_["pwd"] = std::make_unique<Pwd>();
