@@ -1,4 +1,5 @@
 #include "Shell.hpp"
+#include "Ls.hpp"
 #include "Error.hpp"
 #include <sstream>
 
@@ -32,6 +33,7 @@ public:
 }
 
 Shell::Shell() {
+    commands_["ls"] = std::make_unique<Ls>();
     commands_["pwd"] = std::make_unique<Pwd>();
     commands_["cd"] = std::make_unique<Cd>();
     commands_["exit"] = std::make_unique<Exit>();
