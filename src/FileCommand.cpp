@@ -12,7 +12,8 @@ bool endsWith(const std::string& path, const std::string& suffix) {
 const char* describe(const std::string& path, const Node& node) {
     if (node.isDirectory()) return "directory";
     if (node.size() == 0) return "empty";
-    if (endsWith(path, ".cpp") || endsWith(path, ".h"))
+    const auto name = trimSlashes(path);
+    if (endsWith(name, ".cpp") || endsWith(name, ".h"))
         return "C++ source, ASCII text";
     return "ASCII text";
 }
