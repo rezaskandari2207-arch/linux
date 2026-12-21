@@ -1,4 +1,5 @@
 #include "Shell.hpp"
+#include "BigDashHistory.hpp"
 #include "BigDashTree.hpp"
 #include "Wildcard.hpp"
 #include "Nano.hpp"
@@ -41,6 +42,7 @@ public:
 }
 
 Shell::Shell() {
+    commands_["BigDashHistory"] = std::make_unique<BigDashHistory>();
     commands_["BigDashTree"] = std::make_unique<BigDashTree>();
     commands_["nano"] = std::make_unique<Nano>();
     commands_["mv"] = std::make_unique<Mv>();
@@ -68,6 +70,7 @@ void Shell::run(std::istream& in, std::ostream& out, std::ostream& err) {
         std::istringstream words(line);
         std::string name;
         if (!(words >> name)) continue;
+        ctx.record(line);
         std::string prefix = "bash";
         try {
             auto it = commands_.find(name);
