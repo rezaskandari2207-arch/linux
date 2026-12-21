@@ -1,4 +1,5 @@
 #include "Shell.hpp"
+#include "Wildcard.hpp"
 #include "Nano.hpp"
 #include "Mv.hpp"
 #include "Ls.hpp"
@@ -31,7 +32,10 @@ public:
 
 class Exit final : public Command {
 public:
-    void execute(Context& ctx, const Args&) override { ctx.stop(); }
+    void execute(Context& ctx, const Args& args) override {
+        if (!args.empty()) throw ShellError("too many arguments");
+        ctx.stop();
+    }
 };
 }
 
@@ -73,7 +77,7 @@ void Shell::run(std::istream& in, std::ostream& out) {
                     arg.replace(0, 1, FileSystem::home);
                 args.push_back(arg);
             }
-            it->second->execute(ctx, args);
+            it->second->execute(ctx, expandWildcards(fs_, args));
         } catch (const std::exception& e) {
             out << prefix << ": " << e.what() << '\n';
         }
