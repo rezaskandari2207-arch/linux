@@ -1,5 +1,6 @@
 #include "Shell.hpp"
 #include "Ls.hpp"
+#include "FileCommand.hpp"
 #include "Error.hpp"
 #include <sstream>
 
@@ -33,6 +34,7 @@ public:
 }
 
 Shell::Shell() {
+    commands_["file"] = std::make_unique<FileCommand>();
     commands_["ls"] = std::make_unique<Ls>();
     commands_["pwd"] = std::make_unique<Pwd>();
     commands_["cd"] = std::make_unique<Cd>();
